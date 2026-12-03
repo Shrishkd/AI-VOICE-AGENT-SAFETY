@@ -75,7 +75,7 @@ traffic from 14:00 IST, 15 corrupted records.
 - **CUSUM (ARL₀ 200k):** alarm 27 min after rollout; baseline silent
 - **Prevalence from 500 reviews:** 8.05% [7.46, 8.63]; true 8.06%
 - **Throughput (Docker):** 100k calls in 38 s
-- **Guard latency:** p50 0.32 ms, p99 0.64 ms
+- **Guard latency:** p50 0.32 ms, p99 < 1 ms
 - **Review load:** 9.75% (1.6% known phrasing)
 
 ## 7. Trade-Off Analysis & Scalability Limits
@@ -92,7 +92,7 @@ At 10× (1M calls/day ≈ 12 calls/s), one worker (363 calls/s) suffices. Bottle
 ## 8. AI Assistance Audit Log
 
 **Tool:** Claude Code (Claude Opus 5.5) for code, tests and docs, every change gated by tests and
-regression runs. 19 AI-introduced defects were caught; three:
+regression runs. 20 AI-introduced defects were caught (all in `docs/ai-audit-log.md`); three:
 
 1. **CUSUM false alarm by design.** The AI set ARL₀ = 20,000 for a ~17,000-call baseline (≈57%
    false-alarm risk) and fired at 11:48 on a flat rate. Fix: ARL₀ = 200,000 via the exact

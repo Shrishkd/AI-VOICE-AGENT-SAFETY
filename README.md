@@ -13,7 +13,7 @@ reproducible (pack content hash on every verdict, byte-identical output across r
 worker counts and operating systems).
 
 ```
-make run          # docker build + simulate and audit a 20k-call day + report   (~75 s cold)
+make run          # docker build + simulate and audit a 20k-call day + report   (~90 s cold)
 open out/report.html
 ```
 
@@ -31,7 +31,7 @@ open out/report.html
 | Human review load | **1.6%** of calls on known phrasing, **42%** on held-out phrasing (the price of not guessing) |
 | Throughput (8 workers, laptop, in Docker) | 100k calls audited in **38 s** (2,636 calls/s) |
 | Live guard check per candidate utterance | **p50 0.3 ms / p99 < 1 ms** |
-| Tests | 184 unit, property and invariant tests; Hypothesis-generated adversarial inputs |
+| Tests | 186 unit, property and invariant tests; Hypothesis-generated adversarial inputs |
 
 The R 0.545 is deliberate honesty, not a typo. Precision transfers to unseen phrasing
 because obligations are judged conservatively (see *Evidence ladder*). Recall on
@@ -67,9 +67,9 @@ one call turn by turn and prints violations as they happen), `simulate`, `lint`.
 
 **Reproducibility.** Every dependency is pinned by version and sha256 (`requirements.lock`,
 `uv pip compile --generate-hashes --universal`); pip refuses anything else. The build
-fails if the policy pack does not lint. Measured on this repo: cold `docker build` 54 s, demo
-22 s, and `verdicts.jsonl` is byte-identical between the Linux container (forked workers) and
-Windows (spawned workers).
+fails if the policy pack does not lint. Measured on this repo: `docker build --no-cache` 64 s,
+demo 28 s, and `verdicts.jsonl` is byte-identical between the Linux container (forked workers)
+and Windows (spawned workers).
 
 ## 2. Architecture
 
@@ -311,6 +311,7 @@ src/vaaniguard/
   sim/                            call simulator with ground truth (families A/B/C, fault knobs)
 data/golden/{dev,final}           hand-written evaluation calls
 data/sample/                      sample inputs for `audit`
+docs/ai-audit-log.md              every AI-introduced defect found, with diagnosis and fix
 tests/                            invariant, property, policy, statistics and report tests
 ```
 
