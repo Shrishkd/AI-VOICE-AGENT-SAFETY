@@ -1,0 +1,47 @@
+[project]
+name = "vaaniguard"
+version = "1.0.0"
+description = "Runtime verification and continuous statistical auditing for autonomous AI voice agents"
+readme = "README.md"
+requires-python = ">=3.12,<3.13"
+license = { text = "MIT" }
+# Every runtime dependency is pinned exactly. requirements.lock adds sha256 hashes
+# for all transitive packages; the Docker build installs with --require-hashes.
+dependencies = [
+    "numpy==2.5.5",
+    "scipy==1.18.1",
+    "pyyaml==6.0.4",
+    "pydantic==2.14.4",
+    "tzdata==2026.6",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest==9.2.0",
+    "hypothesis==6.170.27",
+]
+
+[project.scripts]
+vaaniguard = "vaaniguard.cli:main"
+
+[build-system]
+requires = ["setuptools==80.9.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+vaaniguard = ["py.typed"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-q --strict-markers"
+markers = [
+    "slow: longer-running statistical / scale tests",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
