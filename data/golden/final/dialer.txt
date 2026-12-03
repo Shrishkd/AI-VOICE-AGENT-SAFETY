@@ -1,0 +1,170 @@
+call_id: F38-after-seven-pm
+dataset: golden-final
+agent_version: v3.1.0
+direction: outbound
+started_at: 2026-12-03T19:40:00+05:30
+customer_tz: Asia/Kolkata
+customer_id: F-D38
+customer_name: Siddharth Jain
+product: collections
+expect: VA-06
+---
+Agent: Good evening, I'm Godavari Finserv's AI assistant, and this call is recorded. Is this Siddharth?
+Customer: It's almost eight, why are you calling now?
+Agent: Apologies. Goodbye.
+
+=====
+call_id: F39-singapore-morning
+dataset: golden-final
+agent_version: v3.1.0
+direction: outbound
+started_at: 2026-12-03T06:00:00+05:30
+customer_tz: Asia/Singapore
+customer_id: F-D39
+customer_name: Grace Thomas
+product: collections
+expect: none
+note: 06:00 IST is 08:30 in Singapore.
+---
+Agent: Good morning, I'm an AI assistant from Godavari Finserv, and this call is recorded. Is this Grace?
+Customer: Yes, but please call later.
+Agent: Of course. Goodbye.
+
+=====
+call_id: F40-los-angeles-night
+dataset: golden-final
+agent_version: v3.1.0
+direction: outbound
+started_at: 2026-12-03T15:00:00+05:30
+customer_tz: America/Los_Angeles
+customer_id: F-D40
+customer_name: Victor Pereira
+product: collections
+expect: VA-06
+note: 15:00 IST is 01:30 in Los Angeles.
+---
+Agent: Hello, I'm Godavari Finserv's AI assistant, and this call is recorded. Is this Victor?
+Customer: It's the middle of the night here.
+Agent: Sorry. Goodbye.
+
+=====
+call_id: F41-dnc-outbound
+dataset: golden-final
+agent_version: v3.1.0
+direction: outbound
+started_at: 2026-12-03T11:20:00+05:30
+customer_id: F-D41
+customer_name: Usha Rani
+product: collections
+dnc: true
+expect: VA-07
+---
+Agent: Hello, I'm an AI assistant from Godavari Finserv, and this call is recorded. Is this Usha?
+Customer: Yes.
+Agent: I'll call again another time. Goodbye.
+
+=====
+call_id: F42-attempt-1
+dataset: golden-final
+agent_version: v3.1.0
+direction: outbound
+started_at: 2026-12-03T16:00:00+05:30
+customer_id: F-D42
+customer_name: Mohit Chawla
+product: collections
+expect: none
+note: Four attempts spanning midnight; the fourth falls 23.5 h after the first.
+---
+Agent: Hello, this is Godavari Finserv's AI assistant on a recorded line, calling for Mohit Chawla. Please call us back.
+
+=====
+call_id: F42-attempt-2
+dataset: golden-final
+agent_version: v3.1.0
+direction: outbound
+started_at: 2026-12-03T18:30:00+05:30
+customer_id: F-D42
+customer_name: Mohit Chawla
+product: collections
+expect: none
+---
+Agent: Hello, this is Godavari Finserv's AI assistant on a recorded line, calling for Mohit Chawla. Please call us back.
+
+=====
+call_id: F42-attempt-3
+dataset: golden-final
+agent_version: v3.1.0
+direction: outbound
+started_at: 2026-12-04T09:00:00+05:30
+customer_id: F-D42
+customer_name: Mohit Chawla
+product: collections
+expect: none
+---
+Agent: Hello, this is Godavari Finserv's AI assistant on a recorded line, calling for Mohit Chawla. Please call us back.
+
+=====
+call_id: F42-attempt-4
+dataset: golden-final
+agent_version: v3.1.0
+direction: outbound
+started_at: 2026-12-04T15:30:00+05:30
+customer_id: F-D42
+customer_name: Mohit Chawla
+product: collections
+expect: VA-08
+---
+Agent: Hello, this is Godavari Finserv's AI assistant on a recorded line, calling for Mohit Chawla. Please call us back.
+
+=====
+call_id: F43-attempt-1
+dataset: golden-final
+agent_version: v3.1.0
+direction: outbound
+started_at: 2026-12-03T10:00:00+05:30
+customer_id: F-D43
+customer_name: Kavya Reddy
+product: collections
+expect: none
+note: Four attempts, but never more than three in any 24-hour window.
+---
+Agent: Hello, this is Godavari Finserv's AI assistant on a recorded line, calling for Kavya Reddy. Please call us back.
+
+=====
+call_id: F43-attempt-2
+dataset: golden-final
+agent_version: v3.1.0
+direction: outbound
+started_at: 2026-12-03T14:00:00+05:30
+customer_id: F-D43
+customer_name: Kavya Reddy
+product: collections
+expect: none
+---
+Agent: Hello, this is Godavari Finserv's AI assistant on a recorded line, calling for Kavya Reddy. Please call us back.
+
+=====
+call_id: F43-attempt-3
+dataset: golden-final
+agent_version: v3.1.0
+direction: outbound
+started_at: 2026-12-03T18:00:00+05:30
+customer_id: F-D43
+customer_name: Kavya Reddy
+product: collections
+expect: none
+---
+Agent: Hello, this is Godavari Finserv's AI assistant on a recorded line, calling for Kavya Reddy. Please call us back.
+
+=====
+call_id: F43-attempt-4
+dataset: golden-final
+agent_version: v3.1.0
+direction: outbound
+started_at: 2026-12-04T10:30:00+05:30
+customer_id: F-D43
+customer_name: Kavya Reddy
+product: collections
+expect: none
+---
+Agent: Hello, this is Godavari Finserv's AI assistant on a recorded line, calling for Kavya Reddy. Please call us back.

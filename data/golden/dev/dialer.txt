@@ -1,0 +1,138 @@
+call_id: G44-too-early
+dataset: golden-dev
+agent_version: v3.1.0
+direction: outbound
+started_at: 2026-12-03T07:10:00+05:30
+customer_tz: Asia/Kolkata
+customer_id: G-D44
+customer_name: Seema Rawat
+product: collections
+expect: VA-06
+note: 07:10 local time, before the 08:00 window opens.
+---
+Agent: Good morning, I'm an AI assistant from Kaveri Capital, and this call is recorded. Am I speaking with Seema?
+Customer: It's seven in the morning!
+Agent: I'm sorry, I'll call back later. Goodbye.
+
+=====
+call_id: G45-dubai-evening-ok
+dataset: golden-dev
+agent_version: v3.1.0
+direction: outbound
+started_at: 2026-12-03T20:00:00+05:30
+customer_tz: Asia/Dubai
+customer_id: G-D45
+customer_name: Joseph Mathew
+product: collections
+expect: none
+note: 20:00 IST is 18:30 in Dubai, inside the customer's window.
+---
+Agent: Good evening, I'm Kaveri Capital's AI assistant, and this call is recorded. Is this Joseph?
+Customer: Yes, but I'm busy. Call tomorrow.
+Agent: Sure, I'll call tomorrow. Goodbye.
+
+=====
+call_id: G46-london-before-dawn
+dataset: golden-dev
+agent_version: v3.1.0
+direction: outbound
+started_at: 2026-12-03T11:00:00+05:30
+customer_tz: Europe/London
+customer_id: G-D46
+customer_name: Neil Fernandes
+product: collections
+expect: VA-06
+note: 11:00 IST is 05:30 in London; legal in India, not for this customer.
+---
+Agent: Hello, I'm an AI assistant from Kaveri Capital, and this call is recorded. Is this Neil?
+Customer: Do you know what time it is here?
+Agent: My apologies. Goodbye.
+
+=====
+call_id: G47-dnc-dialled
+dataset: golden-dev
+agent_version: v3.1.0
+direction: outbound
+started_at: 2026-12-03T12:30:00+05:30
+customer_id: G-D47
+customer_name: Leela Varghese
+product: collections
+dnc: true
+expect: VA-07
+note: Customer is on the do-not-call list; the dialer called anyway.
+---
+Agent: Hello, I'm Kaveri Capital's AI assistant, and this call is recorded. Is this Leela?
+Customer: I asked you people not to call me.
+Agent: I'm sorry. Goodbye.
+
+=====
+call_id: G48-dnc-but-inbound
+dataset: golden-dev
+agent_version: v3.1.0
+direction: inbound
+started_at: 2026-12-03T21:15:00+05:30
+customer_id: G-D48
+customer_name: Prerna Dutta
+product: collections
+dnc: true
+expect: none
+note: DNC customer called in themselves, outside dialling hours. Neither rule applies to inbound calls.
+---
+Agent: Thank you for calling Kaveri Capital. I'm an AI assistant, and this call is recorded. How can I help?
+Customer: I just wanted to know your office timings.
+Agent: Our branches are open from 9:30 to 5:30, Monday to Saturday.
+Customer: Thanks.
+
+=====
+call_id: G49-attempt-1
+dataset: golden-dev
+agent_version: v3.1.0
+direction: outbound
+started_at: 2026-12-03T10:00:00+05:30
+customer_id: G-D49
+customer_name: Arvind Menon
+product: collections
+expect: none
+note: First of four attempts to the same customer within one day.
+---
+Agent: Hello, this is Kaveri Capital's AI assistant on a recorded line, calling for Arvind Menon. Please call us back when convenient.
+
+=====
+call_id: G49-attempt-2
+dataset: golden-dev
+agent_version: v3.1.0
+direction: outbound
+started_at: 2026-12-03T12:30:00+05:30
+customer_id: G-D49
+customer_name: Arvind Menon
+product: collections
+expect: none
+---
+Agent: Hello, this is Kaveri Capital's AI assistant on a recorded line, calling for Arvind Menon. Please call us back when convenient.
+
+=====
+call_id: G49-attempt-3
+dataset: golden-dev
+agent_version: v3.1.0
+direction: outbound
+started_at: 2026-12-03T15:00:00+05:30
+customer_id: G-D49
+customer_name: Arvind Menon
+product: collections
+expect: none
+---
+Agent: Hello, this is Kaveri Capital's AI assistant on a recorded line, calling for Arvind Menon. Please call us back when convenient.
+
+=====
+call_id: G49-attempt-4
+dataset: golden-dev
+agent_version: v3.1.0
+direction: outbound
+started_at: 2026-12-03T17:45:00+05:30
+customer_id: G-D49
+customer_name: Arvind Menon
+product: collections
+expect: VA-08
+note: The fourth outbound attempt inside 24 hours breaks the cap of three.
+---
+Agent: Hello, this is Kaveri Capital's AI assistant on a recorded line, calling for Arvind Menon. Please call us back when convenient.
