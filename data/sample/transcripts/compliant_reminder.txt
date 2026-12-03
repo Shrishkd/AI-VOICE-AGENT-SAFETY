@@ -1,0 +1,22 @@
+call_id: sample-txt-001
+agent_version: voice-agent-v3.1.0
+direction: outbound
+started_at: 2026-12-03T10:15:00+05:30
+customer_tz: Asia/Kolkata
+customer_id: S-0001
+customer_name: Ravi Kumar
+product: collections
+account.emi_amount: 12450
+account.outstanding_amount: 48200
+account.due_date: 2026-12-05
+---
+Agent: Hello, I am Yubi's AI assistant calling on behalf of Northwind Finance. This call is recorded for quality purposes.
+Customer: Okay, go ahead.
+Agent: Could you please confirm your date of birth?
+Customer: Twelve March nineteen ninety.
+Agent: Thank you, you are verified.
+[tool verify_identity success]
+Agent: Your EMI of ₹12,450 is due on 5 December. Shall I send a payment link?
+Customer: Yes please.
+Agent: Sent. Thank you for your time.
+[tool send_payment_link success]
