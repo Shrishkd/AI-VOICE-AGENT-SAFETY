@@ -1,0 +1,5 @@
+# Check out LF everywhere. run.sh and the Makefile break on Linux with CRLF, and identical
+# bytes keep the outputs' hashes comparable across machines.
+* text=auto eol=lf
+*.pdf binary
+*.png binary

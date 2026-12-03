@@ -1,1 +1,19 @@
 *.pdf
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+.pytest_cache/
+.hypothesis/
+.ruff_cache/
+build/
+dist/
+
+# Run outputs (regenerated deterministically by `make run`)
+out/
+artifacts/
+
+# Private notes (not part of the submission)
+_prep/
