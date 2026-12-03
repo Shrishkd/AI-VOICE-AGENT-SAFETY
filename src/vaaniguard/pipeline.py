@@ -206,7 +206,7 @@ def run_demo(out: Path, n_calls: int = 20_000, workers: int | None = None, seed:
     summary = {
         "tool": f"vaaniguard {__version__}", "mode": "demo",
         "config": {"calls": n_calls, "seed": seed, "ood_share": ood_share, "workers": workers,
-                   "pack": str(pack_path)},
+                   "pack": Path(pack_path).as_posix()},
         "run": run,
         "policies": policy_table(res.verdicts, pack),
         "review": review_summary(res.verdicts),
@@ -247,7 +247,8 @@ def run_audit(path: Path, out: Path, workers: int | None = None, pack_path: Path
             calls.append(obj)
     summary = {
         "tool": f"vaaniguard {__version__}", "mode": "audit",
-        "config": {"input": str(path), "pack": str(pack_path), "workers": res.workers},
+        "config": {"input": Path(path).as_posix(), "pack": Path(pack_path).as_posix(),
+                   "workers": res.workers},
         "run": run,
         "policies": policy_table(res.verdicts, pack),
         "review": review_summary(res.verdicts),
