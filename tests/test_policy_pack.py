@@ -102,3 +102,22 @@ def test_disabled_policy_is_not_monitored(pack_text):
         d["policies"][8]["enabled"] = False  # VA-09
     p = load_pack_text(mutate(pack_text, off))
     assert "VA-09" not in {x.id for x in p.policies}
+
+
+@pytest.mark.parametrize("cmd", ["replay", "audit"])
+def test_cli_rejects_broken_pack_cleanly(pack_text, tmp_path, capsys, cmd):
+    # A live edit to the YAML that breaks it must stop the run with one readable line
+    # (exit 2), never a traceback halfway through a batch.
+    from pathlib import Path
+
+    from vaaniguard.cli import main
+
+    def typo(d):
+        d["policies"][8]["rules"][0]["label"] = "agent.thraet"
+    bad = tmp_path / "bad.yaml"
+    bad.write_text(mutate(pack_text, typo), encoding="utf-8")
+    call = Path(__file__).resolve().parents[1] / "data" / "sample" / "transcripts" / "violating_call.txt"
+    args = [cmd, str(call), "--pack", str(bad)] + (["--out", str(tmp_path / "o")] if cmd == "audit" else [])
+    assert main(args) == 2
+    err = capsys.readouterr().err
+    assert "invalid policy pack" in err and "agent.thraet" in err and "Traceback" not in err

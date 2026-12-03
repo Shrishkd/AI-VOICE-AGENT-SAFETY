@@ -24,6 +24,27 @@ def _workers_arg(p: argparse.ArgumentParser) -> None:
     p.add_argument("--workers", type=int, default=None, help="worker processes (default: CPUs-1, max 8)")
 
 
+def _pack_problem(path: Path | None) -> str | None:
+    """Return a readable message if the policy pack cannot be loaded, else None.
+
+    Commands that audit check this first, so a broken pack edit stops the run with one
+    clear line (exit 2) instead of a traceback halfway through a batch.
+    """
+    import yaml
+    from pydantic import ValidationError
+
+    from .pipeline import default_pack_path
+    from .policy import PolicyError, load_pack_text
+    try:
+        p = path or default_pack_path()
+        load_pack_text(p.read_text(encoding="utf-8"))
+    except (OSError, yaml.YAMLError, ValidationError, PolicyError) as e:
+        where = f" {path}" if path else ""
+        return (f"invalid policy pack{where}: {type(e).__name__}: {e}\n"
+                f"run `vaaniguard lint{' --pack ' + str(path) if path else ''}` for details")
+    return None
+
+
 def cmd_demo(a: argparse.Namespace) -> int:
     from .pipeline import run_demo
     s = run_demo(a.out, n_calls=a.calls, workers=a.workers, seed=a.seed, ood_share=a.ood_share,
@@ -192,6 +213,11 @@ def main(argv: list[str] | None = None) -> int:
     p.set_defaults(fn=cmd_lint)
 
     a = ap.parse_args(argv)
+    if a.cmd in ("demo", "audit", "replay"):
+        problem = _pack_problem(a.pack)
+        if problem:
+            print(problem, file=sys.stderr)
+            return 2
     return a.fn(a)
 
 
