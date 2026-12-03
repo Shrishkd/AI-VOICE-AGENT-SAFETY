@@ -1,0 +1,11 @@
+.git
+.venv
+out
+artifacts
+_prep
+**/__pycache__
+**/*.py[cod]
+.pytest_cache
+.hypothesis
+.ruff_cache
+*.pdf
